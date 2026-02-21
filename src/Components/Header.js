@@ -20,16 +20,29 @@ const styles = theme => ({
   headline: {
     [theme.breakpoints.between('xs', 'sm')]: {
       fontSize: 18,
-      marginLeft: 14
+      marginLeft: 16
     },
     [theme.breakpoints.between('md', 'lg')]: {
       fontSize: 22,
-      marginLeft: 18
+      marginLeft: 20
     },
     [theme.breakpoints.only('xl')]: {
       fontSize: 16,
       marginLeft: 22
     },
+  },
+  appBar: {
+    background: 'linear-gradient(120deg, #00c1c2, #007879)',
+    borderRadius: 18,
+    boxShadow: '0 14px 32px rgba(0,0,0,0.18)'
+  },
+  timeBox: {
+    margin: '18px 18px',
+    padding: '6px 14px',
+    borderRadius: 999,
+    display: 'flex',
+    alignItems: 'center',
+    backgroundColor: 'rgba(0,0,0,0.16)'
   }
 });
 
@@ -37,15 +50,15 @@ function SimpleAppBar(props) {
   const { classes, examTime, submit } = props;
   return (
     <div className={classes.root}>
-      <AppBar color="default">
+      <AppBar position="static" className={classes.appBar} elevation={0}>
         <Toolbar className={classes.text}>
           <Typography className={classes.headline} variant="headline" color="inherit">
-            CCTI CBT {new Date().getFullYear()}
+            AWS CCP Ujian
           </Typography>
           <div style={{ display: "flex" }}>
-            <div style={{ margin: "22px 18px", display: "flex" }}>
+            <div className={classes.timeBox}>
               <Alarm />
-              <Typography color="inherit" >Time: {examTime} </Typography>
+              <Typography color="inherit">Time: {examTime} </Typography>
             </div>
             <SubmitDialog submit={submit} />
           </div>

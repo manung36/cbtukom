@@ -12,6 +12,7 @@ import SubmitResponse from './Components/routes/SubmitResponse';
 import Results from './Components/routes/Results';
 import Footer from './Components/Footer';
 import notFoundPage from './Components/routes/pageNotFound';
+import Mastering from './Components/routes/Mastering';
 
 const theme = createMuiTheme({
   palette: {
@@ -42,6 +43,7 @@ class Index extends Component {
               <Route path="/timeout" component={Timeout} />
               <Route path="/submit-response" component={SubmitResponse} />
               <Route path="/results" component={Results} />
+              <Route path="/mastering" component={Mastering} />
               <Route component={notFoundPage} />
             </Switch>
             <Footer />

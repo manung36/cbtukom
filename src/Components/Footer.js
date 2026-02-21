@@ -1,18 +1,18 @@
 import React from 'react';
 import Typography from '@material-ui/core/Typography';
 import { withStyles } from '@material-ui/core/styles';
-import ReactTooltip from 'react-tooltip'
 
 const styles = {
-  root: { 
+  root: {
     clear: 'both',
     display: 'flex',
     flexDirection: 'row',
     textAlign: 'center',
     justifyContent: 'center',
-  },
-  span: {
-    textDecoration: 'underline'
+    padding: '16px 0',
+    background: 'linear-gradient(90deg, rgba(0,193,194,0.05), rgba(0,120,121,0.08))',
+    marginTop: 'auto',
+    width: '100%'
   }
 };
 
@@ -21,11 +21,9 @@ function Footer(props) {
 
   return (
     <div className={classes.root}>
-      <Typography gutterBottom>
-        Copyright &copy;{new Date().getFullYear()} - CCTI <br/>
-           Designed and developed by <span className={classes.span} data-tip="Contact Phone: +2348060230771, Email: chybesta@gmail.com"> Sirgeb </span>
+      <Typography gutterBottom className="text-sm text-slate-700">
+        Copyright &copy;{new Date().getFullYear()}
       </Typography>
-      <ReactTooltip place="right" type="dark" effect="float"/>
     </div>
   );
 }

@@ -17,15 +17,18 @@ import { Redirect } from 'react-router-dom';
 const styles = theme => ({
   root: {
     width: '100%',
-    flexGrow: 1
+    flexGrow: 1,
+    paddingBottom: theme.spacing.unit * 4
   },
   header: {
     display: 'flex',
     alignItems: 'center',
-    height: 50,
+    height: 64,
     paddingLeft: theme.spacing.unit * 5,
-    marginBottom: 20,
-    backgroundColor: theme.palette.background.default,
+    marginBottom: 24,
+    backgroundColor: 'rgba(255,255,255,0.86)',
+    borderRadius: 16,
+    boxShadow: '0 10px 28px rgba(0,0,0,0.08)'
   },
   img: {
     height: 255,
@@ -34,7 +37,8 @@ const styles = theme => ({
   },
   mobileStepper: {
     paddingLeft: theme.spacing.unit * 3,
-    paddingRight: theme.spacing.unit * 3
+    paddingRight: theme.spacing.unit * 3,
+    marginTop: theme.spacing.unit * 3
   }
 });
 
@@ -186,16 +190,26 @@ class Test extends React.Component {
               activeStep={activeStep}
               className={classes.mobileStepper}
               nextButton={
-                <Button size="small" onClick={this.handleNext} disabled={activeStep === maxSteps - 1}>
+                <Button
+                  size="small"
+                  onClick={this.handleNext}
+                  disabled={activeStep === maxSteps - 1}
+                  className="ccti-pill-button"
+                >
                   Next
-              {theme.direction === 'rtl' ? <KeyboardArrowLeft /> : <KeyboardArrowRight />}
+                  {theme.direction === 'rtl' ? <KeyboardArrowLeft /> : <KeyboardArrowRight />}
                 </Button>
               }
               backButton={
-                <Button size="small" onClick={this.handleBack} disabled={activeStep === 0}>
+                <Button
+                  size="small"
+                  onClick={this.handleBack}
+                  disabled={activeStep === 0}
+                  className="ccti-pill-button"
+                >
                   {theme.direction === 'rtl' ? <KeyboardArrowRight /> : <KeyboardArrowLeft />}
                   Back
-            </Button>
+                </Button>
               }
             />
           </div>

@@ -3,7 +3,6 @@ import PropTypes from 'prop-types';
 import { withStyles } from '@material-ui/core/styles';
 import Paper from '@material-ui/core/Paper';
 import Typography from '@material-ui/core/Typography';
-import image from '../images/instructor.jpg';
 import Typing from 'react-typing-animation';
 
 
@@ -26,17 +25,16 @@ class Instruction extends React.Component {
   render() {
     const { classes } = this.props;
     const candidate = JSON.parse(localStorage.getItem('candidate'));
-    const guest = localStorage.getItem('guest');
+    const candidateName = candidate && candidate.fullName ? candidate.fullName : 'Peserta';
 
 
     return (
       <div>
         <Paper className={classes.root} elevation={0}>
-        <img src={image} alt="instructor" style={{width: "200px", marginBottom: 10}} />
           <Typing>
             <Typography variant="headline" component="h3">
             <Typing.Delay ms={500} />Hi - <Typing.Delay ms={1000} />
-              {candidate === null || candidate.length === 0 ? guest : candidate[0].fullName}
+              {candidateName}
               <Typing.Delay ms={500} />
             </Typography>
             <Typography className={classes.text} variant="body2" component="p">

@@ -2,11 +2,6 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { withStyles } from '@material-ui/core/styles';
 import TextField from '@material-ui/core/TextField';
-import InputLabel from '@material-ui/core/InputLabel';
-import MenuItem from '@material-ui/core/MenuItem';
-import FormControl from '@material-ui/core/FormControl';
-import Select from '@material-ui/core/Select';
-
 
 const styles = theme => ({
   container: {
@@ -28,101 +23,76 @@ const styles = theme => ({
       width: 500,
     },
   },
-  formControl: {
-    margin: theme.spacing.unit,
-    [theme.breakpoints.between('xs', 'sm')]: {
-      width: 300,
-    },
-    [theme.breakpoints.between('md', 'lg')]: {
-      width: 500,
-    },
-    [theme.breakpoints.only('xl')]: {
-      width: 500,
-    },
+  error: {
+    marginTop: theme.spacing.unit * 2,
+    color: '#c62828',
+    fontSize: 14
   }
 });
 
-
 class TextFields extends React.Component {
   state = {
-    regNo: '',
-    programType: '',
+    name: '',
+    nim: '',
     errMessage: false
   }
 
-  handleChange = data => event => {
-    this.setState({
-      [data]: event.target.value,
-    });
-    localStorage.setItem('regNo', event.target.value)
-    this.getUser();
+  handleChange = field => event => {
+    this.setState(
+      {
+        [field]: event.target.value
+      },
+      () => {
+        this.syncCandidate();
+      }
+    );
   };
 
-  handleSelectChange = event => {
-    this.setState({ [event.target.name]: event.target.value });
-    localStorage.setItem('programType', event.target.value);
-    this.getUser();
-  };
+  syncCandidate = () => {
+    const { name, nim } = this.state;
 
-  getUser = () => {
-    const regNo = localStorage.getItem('regNo');
-    const programType = localStorage.getItem('programType');
-
-    const student = this.props.candidates.filter((candidate) => {
-      return candidate.regNo === regNo && candidate.programType === programType;
-    })
-
-    if (student.length === 0) {
-      this.setState({
-        errMessage: true
-      })
+    if (!name || !nim) {
+      this.setState({ errMessage: false });
       this.props.authenticated("false");
-    } else {
-      this.setState({
-        errMessage: false
-      });
-
-      this.props.authenticated("true");
+      localStorage.removeItem('candidate');
+      return;
     }
 
-    localStorage.setItem('candidate', JSON.stringify(student));
+    const candidate = {
+      fullName: name,
+      nim
+    };
+
+    localStorage.setItem('candidate', JSON.stringify(candidate));
+    this.setState({ errMessage: false });
+    this.props.authenticated("true");
   }
 
   render() {
     const { classes } = this.props;
-    const regNo = localStorage.getItem('regNo');
-    const programType = localStorage.getItem('programType');
+    const { name, nim, errMessage } = this.state;
 
     return (
       <div>
         <form className={classes.container} noValidate autoComplete="off">
           <TextField
-            id="regNo"
-            label="Reg No"
+            id="name"
+            label="Nama"
             className={classes.textField}
-            value={regNo}
-            onChange={this.handleChange('regNo')}
+            value={name}
+            onChange={this.handleChange('name')}
             margin="normal"
           />
-          <FormControl className={classes.formControl}>
-            <InputLabel htmlFor="select-program">Program Type</InputLabel>
-            <Select
-              value={programType}
-              onChange={this.handleSelectChange}
-              inputProps={{
-                name: 'programType',
-                id: 'select-program',
-              }}
-            >
-              <MenuItem value="">
-                <em>None</em>
-              </MenuItem>
-              <MenuItem value="BEGINNER">BEGINNER</MenuItem>
-              <MenuItem value="INTERMIDIATE">INTERMIDIATE</MenuItem>
-            </Select>
-          </FormControl>
+          <TextField
+            id="nim"
+            label="NIM"
+            className={classes.textField}
+            value={nim}
+            onChange={this.handleChange('nim')}
+            margin="normal"
+          />
         </form >
-        {this.state.errMessage === true ? <div> Please enter your data correctly </div> : null}
+        {errMessage === true ? <div className={classes.error}>Silakan isi Nama dan NIM terlebih dahulu.</div> : null}
       </div>
     );
   }
@@ -130,6 +100,7 @@ class TextFields extends React.Component {
 
 TextFields.propTypes = {
   classes: PropTypes.object.isRequired,
+  authenticated: PropTypes.func.isRequired
 };
 
 export default withStyles(styles)(TextFields);

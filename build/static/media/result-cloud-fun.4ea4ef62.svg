@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120">
+  <defs>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00c1c2" />
+      <stop offset="1" stop-color="#007879" />
+    </linearGradient>
+    <linearGradient id="cloud" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="1" stop-color="#e0f7fa" />
+    </linearGradient>
+  </defs>
+  <rect x="10" y="14" width="140" height="92" rx="18" fill="url(#card)" />
+  <rect x="20" y="24" width="120" height="72" rx="14" fill="rgba(255,255,255,0.12)" />
+  <circle cx="56" cy="62" r="20" fill="url(#cloud)" />
+  <circle cx="88" cy="62" r="22" fill="url(#cloud)" />
+  <circle cx="112" cy="62" r="14" fill="url(#cloud)" />
+  <circle cx="66" cy="58" r="3" fill="#004d40" />
+  <circle cx="82" cy="58" r="3" fill="#004d40" />
+  <path d="M64 68c3 4 8 6 14 6s11-2 14-6" fill="none" stroke="#004d40" stroke-width="2.2" stroke-linecap="round" />
+  <path d="M40 90h80" stroke="rgba(0,0,0,0.2)" stroke-width="3" stroke-linecap="round" />
+  <path d="M54 96h52" stroke="rgba(0,0,0,0.16)" stroke-width="2" stroke-linecap="round" />
+  <path d="M40 40h24" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" />
+  <path d="M40 48h18" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" />
+  <path d="M108 40h12" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" />
+</svg>

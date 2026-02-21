@@ -1,12 +1,14 @@
 {
-  "name": "CCTI-CBT",
+  "name": "aws-ccp-tryout",
   "version": "0.1.0",
   "private": true,
   "dependencies": {
     "@material-ui/core": "^1.4.1",
     "@material-ui/icons": "^2.0.0",
+    "bcryptjs": "^2.4.3",
     "express": "^4.16.3",
     "path": "^0.12.7",
+    "pg": "^8.18.0",
     "react": "^16.4.1",
     "react-dom": "^16.4.1",
     "react-router-dom": "^4.3.1",
@@ -25,9 +27,10 @@
     "build": "react-scripts build",
     "test": "react-scripts test --env=jsdom",
     "eject": "react-scripts eject",
+    "server": "node server.js",
     "heroku-postbuild": "NPM_CONFIG_PRODUCTION=false npm install && npm run build"
   },
-  "description": "A computer based test for CCTI",
+  "description": "AWS CCP TryOut - Latihan ujian AWS Certified Cloud Practitioner",
   "main": "index.js",
   "author": "Gabriel Aniora <chybesta@gmail.com>",
   "license": "MIT"

@@ -7,20 +7,27 @@ import StepLabel from '@material-ui/core/StepLabel';
 import Button from '@material-ui/core/Button';
 import Typography from '@material-ui/core/Typography';
 import Landing from './welcome/Landing';
-import Instruction from './welcome/Instruction';
 import SignIn from './welcome/SignIn';
 import { Redirect } from 'react-router-dom';
 import './App.css';
 
 const styles = theme => ({
   root: {
-    width: '100%'
+    width: '100%',
+    minHeight: '100vh',
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'flex-start',
+    padding: theme.spacing.unit * 4
   },
   subContainer: {
-    marginBottom: 30
+    marginBottom: 40,
+    width: '100%',
+    maxWidth: 960
   },
   backButton: {
-    marginRight: theme.spacing.unit,
+    marginRight: theme.spacing.unit
   },
   instructions: {
     marginTop: theme.spacing.unit,
@@ -42,15 +49,15 @@ const styles = theme => ({
 }); 
 
 function getSteps() {
-  return ['Welcome', 'Sign-in', 'Information'];
+  return ['Welcome', 'Enter your data'];
 }
 
 function getStepContent(stepIndex) {
   switch (stepIndex) {
     case 0:
-      return 'Please! ensure you read the information above, Before clicking on Next.';
+      return 'Pastikan Anda membaca informasi di atas sebelum melanjutkan.';
     case 1:
-      return 'By clicking on next, You validate the information above';
+      return 'Masukkan Nama dan NIM Anda untuk memulai latihan soal.';
     default:
       return '';
   }
@@ -75,12 +82,10 @@ class App extends React.Component {
     });
   };
 
-  handleGuestSignIn = () => {
-    const { activeStep } = this.state;
-    this.setState({
-      activeStep: activeStep + 1,
-    });
-    localStorage.setItem('guest', 'guest');
+  handleStartTest = () => {
+    const timestamp = new Date().toISOString();
+    localStorage.setItem('testStartedAt', timestamp);
+    this.setState({ hasCandidate: true });
   };
 
   handleBack = () => {
@@ -134,66 +139,47 @@ class App extends React.Component {
                   <Button
                     disabled={activeStep === 0}
                     onClick={this.handleBack}
-                    className={classes.backButton}
+                    className={`${classes.backButton} ccti-pill-button`}
                   >
                     Back
-              </Button>
-                  <Button variant="contained" color="primary" onClick={this.handleNext}>
-                    {activeStep === steps.length - 1 ? 'Start Test' : 'Next'}
+                  </Button>
+                  <Button
+                    variant="contained"
+                    color="primary"
+                    onClick={this.handleNext}
+                    className="ccti-pill-button"
+                  >
+                    Next
                   </Button>
                 </div>
               </center>
             </div>
-          ) : this.state.activeStep === 1 ?
-              <div className={classes.signIn}>
-                <SignIn authenticated={(response) => this.authenticated(response)} />
-                {this.state.authenticated === true ? <center>
-                  <Typography className={classes.instructions}>{getStepContent(activeStep)}</Typography>
-                  <div>
-                    <Button
-                      disabled={activeStep === 0}
-                      onClick={this.handleBack}
-                      className={classes.backButton}
-                    >
-                      Back
-                </Button>
-
-                    <Button variant="contained" color="primary" onClick={this.handleNext}>
-                      {activeStep === steps.length - 1 ? 'Start Test' : 'Next'}
-                    </Button>
-
-                  </div>
-                </center> : null}
-                {this.state.authenticated === true ? null : <center>
-                  <Typography variant="subheading" gutterBottom>
-                    Or
-                  </Typography>
-                  <Button variant="contained" color="primary" onClick={this.handleGuestSignIn}>
-                    {activeStep === steps.length - 1 ? 'Start Test' : 'Sign in as guest'}
+          ) : this.state.activeStep === 1 ? (
+            <div className={classes.signIn}>
+              <SignIn authenticated={(response) => this.authenticated(response)} />
+              <center>
+                <Typography className={classes.instructions}>{getStepContent(activeStep)}</Typography>
+                <div>
+                  <Button
+                    disabled={activeStep === 0}
+                    onClick={this.handleBack}
+                    className={`${classes.backButton} ccti-pill-button`}
+                  >
+                    Back
                   </Button>
-                </center>}
-              </div>
-              : (
-                <div className={classes.instruct}>
-                  <Instruction />
-                  <center>
-                    <Typography className={classes.instructions}>{getStepContent(activeStep)}</Typography>
-
-                    <div>
-                      <Button
-                        disabled={activeStep === 0}
-                        onClick={this.handleBack}
-                        className={classes.backButton}
-                      >
-                        Back
-                    </Button>
-                      <Button onClick={() => this.setState({ hasCandidate: true })} variant="contained" color="primary">
-                        Start Test
-                        </Button>
-                    </div>
-                  </center>
+                  <Button
+                    variant="contained"
+                    color="primary"
+                    disabled={!this.state.authenticated}
+                    onClick={this.handleStartTest}
+                    className="ccti-pill-button"
+                  >
+                    Start Test
+                  </Button>
                 </div>
-              )
+              </center>
+            </div>
+          ) : null
           }
         </div>
       </div>

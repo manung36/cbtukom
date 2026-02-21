@@ -26,7 +26,14 @@ class SubmitDialog extends React.Component {
   render() {
     return (
       <div>
-        <Button color="inherit" onClick={this.handleClickOpen} style={{ margin: 14 }}>Submit Test</Button>
+        <Button
+          color="inherit"
+          onClick={this.handleClickOpen}
+          style={{ margin: 14 }}
+          className="ccti-pill-button"
+        >
+          Submit Test
+        </Button>
         <Dialog
           open={this.state.open}
           onClose={this.handleClose}
@@ -40,10 +47,10 @@ class SubmitDialog extends React.Component {
             </DialogContentText>
           </DialogContent>
           <DialogActions>
-            <Button onClick={this.handleClose} color="primary">
+            <Button onClick={this.handleClose} color="primary" className="ccti-pill-button">
               Don't Submit
             </Button>
-            <Button onClick={this.handleSubmit} color="primary" autoFocus>
+            <Button onClick={this.handleSubmit} color="primary" autoFocus className="ccti-pill-button">
               Submit
             </Button>
           </DialogActions>

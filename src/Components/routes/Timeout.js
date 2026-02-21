@@ -114,6 +114,7 @@ class SubmitResponse extends Component {
     let candidateRecordNo;
 
     const guest = localStorage.getItem('guest');
+    const startedAt = localStorage.getItem('testStartedAt') || new Date().toISOString();
 
     if (candidatesRecord === [] || null || undefined) {
       candidateRecordNo = 0
@@ -128,7 +129,9 @@ class SubmitResponse extends Component {
         score,
         candidateData,
         candidateRecordNo,
-        used: "Timed Up"
+        used: "Timed Up",
+        testStartedAt: startedAt,
+        takenAt: startedAt
       }
 
       candidatesRecord.push(candidateRecord);
@@ -153,6 +156,7 @@ class SubmitResponse extends Component {
     const guest = localStorage.getItem('guest');
     const candidate = JSON.parse(localStorage.getItem('candidate'));
     const guestScore = localStorage.getItem('candidateScore');
+    const candidateName = candidate && candidate.fullName ? candidate.fullName : 'Peserta';
 
     return (
       <div>
@@ -164,7 +168,7 @@ class SubmitResponse extends Component {
               <Typing >
               <Typography className={classes.typo} variant="headline" component="h3">
                 <ul className={classes.ul}>
-                  <li className={classes.li}> <Typing.Delay ms={1500} />Time Up! <Typing.Delay ms={1000} /> <strong> guest  </strong> <Typing.Delay ms={500} /> </li>
+                  <li className={classes.li}> <Typing.Delay ms={1500} />Time Up! <Typing.Delay ms={1000} /> <strong> {candidateName}  </strong> <Typing.Delay ms={500} /> </li>
                   <li className={classes.li}> Your score is {guestScore} <Typing.Delay ms={1500} /></li>
                 </ul>
               </Typography>
@@ -172,8 +176,8 @@ class SubmitResponse extends Component {
               <Typing >
               <Typography className={classes.typo} variant="headline" component="h3">
                 <ul className={classes.ul}>
-                  <li className={classes.li}> <Typing.Delay ms={1500} />Time Up! <Typing.Delay ms={1000} /> <strong> {this.state.candidateData[0].fullName}  </strong> <Typing.Delay ms={500} /> </li>
-                  <li className={classes.li}> Sirgeb's Robot has recorded your score <Typing.Delay ms={1500} /></li>
+                  <li className={classes.li}> <Typing.Delay ms={1500} />Time Up! <Typing.Delay ms={1000} /> <strong> {candidateName}  </strong> <Typing.Delay ms={500} /> </li>
+                  <li className={classes.li}> AWS CCP TryOut has recorded your score <Typing.Delay ms={1500} /></li>
                   <li className={classes.li}>  You will get your score next year <Typing.Delay ms={1500} /> </li>
                   <li className={classes.li}> </li>
                   <li className={classes.li}> Sorry I made a mistake... <Typing.Delay ms={1500} /> </li>
@@ -182,7 +186,13 @@ class SubmitResponse extends Component {
               </Typography>
               </Typing>
               }
-              <Button variant="outlined" className={classes.btn} onClick={this.handleGoHome}> Go Home </Button>
+              <Button
+                variant="outlined"
+                className={`${classes.btn} ccti-pill-button`}
+                onClick={this.handleGoHome}
+              >
+                Go Home
+              </Button>
               <center>
                 <Hidden smDown>
                   <img className={classes.img} src={image} alt="response" />

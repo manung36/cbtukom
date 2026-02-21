@@ -85,7 +85,13 @@ class pageNotFound extends Component {
               </ul>
             </Typography>
           </Typing>
-          <Button variant="outlined" className={classes.btn} onClick={this.handleGoHome}> Go Home </Button>
+          <Button
+            variant="outlined"
+            className={`${classes.btn} ccti-pill-button`}
+            onClick={this.handleGoHome}
+          >
+            Go Home
+          </Button>
           <center>
             <Hidden smDown>
               <img className={classes.img} src={image} alt="response" />
